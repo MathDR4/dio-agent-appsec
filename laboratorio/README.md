@@ -10,7 +10,7 @@ O objetivo é conferir a resposta gerada por um modelo local em dois cenários d
 2. O teste inclui explicitamente os textos da persona, da base e da habilidade no contexto da sessão. Para o login, também inclui o código anterior e o atual.
 3. `AIAgent.run_conversation` monta a conversa com as ferramentas desativadas. O adaptador troca apenas o transporte da chamada ao modelo. O cliente recebe uma URL e uma chave simbólicas, mas a requisição é processada em memória.
 4. O transporte organiza as mensagens no formato do Qwen3, usa um arquivo temporário e executa `llama-completion` em modo offline. O modelo gera o texto. O transporte devolve ao Hermes apenas a resposta final, sem os marcadores técnicos de geração.
-5. O teste imprime a pergunta, a resposta final, o estado da execução e o número de chamadas. Em turnos sucessivos, o histórico devolvido pelo Hermes acompanha a próxima pergunta. Cada cenário começa em uma conversa nova.
+5. Por padrão, o teste imprime a pergunta, a resposta final, o estado da execução e o número de chamadas. Em turnos sucessivos, o histórico devolvido pelo Hermes acompanha a próxima pergunta. Cada cenário começa em uma conversa nova.
 
 O teste mede as respostas com os arquivos já fornecidos. A descoberta automática da habilidade pela interface interativa do Hermes é um teste diferente. A reprodução textual pode variar conforme modelo, versão, configuração e hardware.
 
@@ -44,7 +44,10 @@ Abra a raiz deste repositório. Defina `HERMES_PYTHON` com o caminho absoluto do
 ```bash
 executar_cenario_dio() {
   local perfil
-  perfil="$(mktemp -d)" || return 1
+  perfil="${PERFIL_DIO:-}"
+  if [ -z "$perfil" ]; then
+    perfil="$(mktemp -d)" || return 1
+  fi
   env -i HOME="$perfil" HERMES_HOME="$perfil/.hermes" PATH="/usr/bin:/bin" LANG=C.UTF-8 \
     PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$HERMES_SRC" UV_OFFLINE=1 HF_HUB_OFFLINE=1 HERMES_NO_UPDATE_CHECK=1 \
     unshare -Urn "$HERMES_PYTHON" laboratorio/hermes_local.py "$@" \
@@ -57,9 +60,21 @@ executar_cenario_dio mentor
 executar_cenario_dio login
 ```
 
-Cada execução usa um perfil temporário em uma pasta nova. O Hermes pode avisar que não conseguiu sincronizar dependências no modo offline. No ensaio registrado, usou as dependências já instaladas.
+Por padrão, cada execução usa uma pasta temporária nova. Para repetir o ensaio com o mesmo perfil, defina `PERFIL_DIO` com o caminho absoluto de uma pasta exclusiva do laboratório, sem credenciais. O Hermes pode avisar que não conseguiu sincronizar dependências no modo offline. No ensaio registrado, usou as dependências já instaladas.
 
 O ensaio recusa interfaces de rede externas e ferramentas habilitadas. É específico da versão indicada porque usa uma interface interna de criação do cliente do Hermes. O tempo de execução depende da CPU.
+
+## Exibir o diálogo no terminal
+
+Na [gravação da triagem](../evidencias/conversa.cast), a função usou o perfil isolado do ensaio original. Com as variáveis e a função acima configuradas, execute o comando abaixo.
+
+```bash
+executar_cenario_dio ubuntu --triagem --texto 2>hermes.log
+```
+
+A opção `--texto` exibe as falas com quebras de linha. Os diagnósticos da execução ficam no arquivo local `hermes.log`, ignorado pelo Git. Para conferir um aviso ou erro, leia esse arquivo. Na gravação, a sincronização de dependências ficou indisponível no ambiente sem rede e o Hermes usou as dependências já instaladas.
+
+Para receber um objeto JSON por turno com os campos de sucesso e número de chamadas, omita `--texto`. A opção de exibição preserva as entradas e as regras de triagem.
 
 ## Como avaliar
 

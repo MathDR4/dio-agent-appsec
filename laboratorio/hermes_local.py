@@ -3,10 +3,12 @@
 import argparse
 import json
 import os
+import shutil
 import socket
 import subprocess
 import sys
 import tempfile
+import textwrap
 import time
 from pathlib import Path
 from uuid import uuid4
@@ -79,6 +81,16 @@ def gerar(motor, modelo, dados, cache, triagem):
     return texto
 
 
+def mostrar_mensagem(autor, mensagem):
+    """Quebra linhas longas no terminal sem alterar a entrada enviada ao agente."""
+    largura = max(36, min(88, shutil.get_terminal_size().columns - 2))
+    prefixo = f"{autor}: "
+    for linha in mensagem.splitlines():
+        print(textwrap.fill(linha, width=largura, initial_indent=prefixo,
+                            subsequent_indent=" " * len(prefixo)), flush=True)
+        prefixo = " " * len(prefixo)
+
+
 def executar(args):
     # Usar o ambiente Python da instalação do Hermes, sem alterar o pacote.
     import httpx
@@ -146,10 +158,16 @@ def executar(args):
                 raise RuntimeError("Ferramentas inesperadas no agente.")
             historico = []
             for pergunta in caso["perguntas"]:
+                if args.texto:
+                    print()
+                    mostrar_mensagem("Estudante", pergunta)
                 retorno = mentor.run_conversation(pergunta, conversation_history=historico)
                 historico = retorno.get("messages", [])
                 if not retorno.get("completed") or not retorno.get("final_response"):
                     raise RuntimeError("Conversa incompleta.")
+                if args.texto:
+                    mostrar_mensagem("Hermes", retorno["final_response"])
+                    continue
                 print(json.dumps({"pergunta": pergunta, "resposta": retorno["final_response"],
                                   "sucesso": retorno["completed"], "chamadas": retorno["api_calls"]},
                                  ensure_ascii=False), flush=True)
@@ -164,6 +182,8 @@ if __name__ == "__main__":
     parser.add_argument("--motor", required=True, type=Path)
     parser.add_argument("--triagem", action="store_true",
                         help="Limita o formato da resposta a uma pergunta no cenário Ubuntu")
+    parser.add_argument("--texto", action="store_true",
+                        help="Exibe o diálogo no terminal em vez de JSON por turno")
     opcoes = parser.parse_args()
     if opcoes.triagem and opcoes.caso != "ubuntu":
         parser.error("--triagem se aplica apenas ao cenário Ubuntu")

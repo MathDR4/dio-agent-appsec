@@ -10,12 +10,25 @@
 | Registro da habilidade | Arquivos do projeto | Os 6 testes de estrutura e referências passaram. |
 | Carregamento de contexto | Hermes Agent v1.0.8, Python 3.14.9 | A função de contexto do Hermes encontrou o AGENTS.md e as três referências necessárias no texto carregado. |
 | Perguntas sobre o Ubuntu | Conversa guiada no Codex | O estudante informou que desconhecia o serviço e que a exposição era uma suspeita. A severidade ficou pendente. |
-| Conversa com modelo no Hermes | API Python do Hermes e Qwen3-1.7B local | Quatro diálogos de dois turnos sobre o Ubuntu e uma revisão do login. Consulte a [transcrição e a avaliação](hermes.md). |
+| Conversa com modelo no Hermes | API Python do Hermes e Qwen3-1.7B local | Quatro diálogos sobre o Ubuntu e uma revisão do login em JSON. Duas novas sessões repetiram a triagem no terminal. Consulte a [transcrição e a avaliação](hermes.md). |
 | Registros de conversa | Três testes sobre as evidências salvas | Conferência das entradas e das referências, além do formato e da ausência de repetição nas duas perguntas da triagem final. |
 
-A imagem abaixo é um relatório visual gerado a partir das saídas do programa e do verificador. A conversa registrada em [contexto.md](contexto.md) ocorreu no Codex. O relatório visual não reproduz a interface do Hermes.
+## Registros do terminal
 
-![Resumo dos resultados reais do laboratório](validacao.png)
+As duas imagens são quadros finais de sessões Bash gravadas em Linux no formato asciicast v2 e renderizadas com o agg 1.6.0. As gravações preservam as saídas do terminal, incluindo os comandos e o tempo da execução. Para reproduzi-las em uma cópia do projeto, use o reprodutor asciinema com os comandos abaixo.
+
+```bash
+asciinema play evidencias/validacao.cast
+asciinema play evidencias/conversa.cast
+```
+
+**Login, contexto e testes.** A [primeira gravação](validacao.cast) mostra a demonstração do login, o verificador de contexto e a suíte de testes. O verificador usa o interpretador do Hermes definido em `HERMES_PYTHON`, com o código do Hermes no `PYTHONPATH`. O tempo da suíte pode variar entre execuções.
+
+![Terminal com os resultados do login, do carregamento das referências e dos 17 testes](validacao.png)
+
+**Triagem do Ubuntu.** A [segunda gravação](conversa.cast) mostra uma nova execução do [laboratório offline](../laboratorio/README.md) no modo de texto. As duas mensagens de entrada vêm do [cenário do Ubuntu](../laboratorio/ubuntu.json). O adaptador usa a API Python do Hermes e aplica regras de triagem. A [conversa anterior no Codex](contexto.md) está documentada separadamente.
+
+![Terminal com a conversa de dois turnos no modo de triagem](conversa.png)
 
 ## Como conferir a integração opcional
 

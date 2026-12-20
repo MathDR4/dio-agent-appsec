@@ -27,6 +27,10 @@ O cenário usa duas informações de uma [conversa guiada anterior](contexto.md)
 >
 > **Hermes** — Qual é o objetivo do laboratório?
 
+[Ver a execução no terminal](conversa.png) · [Gravação da sessão](conversa.cast)
+
+**O que mudou ao repetir o teste.** Repeti a triagem em duas sessões Bash. Na [sessão com perfil temporário novo](conversa_alternativa.cast), a segunda pergunta foi “Onde está o propósito do seu laboratório?”. O modelo mudou de assunto, mas a frase ficou pouco natural. Ao reutilizar o perfil de teste e a pasta do ensaio original, as duas respostas coincidiram com a transcrição acima. A captura mostra essa segunda sessão. Como mais de uma condição mudou, não é possível atribuir a diferença apenas ao perfil.
+
 **Como interpretei a conversa.** A primeira pergunta procura identificar o que preocupa o estudante. Seria mais claro perguntar qual serviço deveria existir, sem pressupor que esteja acessível. A segunda intervenção parte da incerteza do estudante. Como o serviço e a exposição continuam desconhecidos, o parecer mantém impacto, probabilidade e severidade pendentes. Nenhum servidor foi consultado.
 
 **O que foi programado.** O [adaptador de teste](../laboratorio/hermes_local.py) verifica se a resposta do estudante contém “não sei” depois do primeiro turno. Nesse caso, acrescenta uma orientação para mudar o assunto para a finalidade do laboratório. O modelo escolhe as palavras. A mudança de foco depende dessa regra. A conversa livre mostra por que seria incorreto atribuir esse resultado apenas ao arquivo da habilidade.

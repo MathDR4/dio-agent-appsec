@@ -2,11 +2,13 @@
 
 **Matheus Duarte · Desafio DIO · AppSec**
 
-“Meu servidor Ubuntu de laboratório está exposto na internet.” A frase parece uma conclusão. Depois de duas perguntas, o estudante explicou que ainda não sabia qual serviço estava acessível e que a exposição era só uma suspeita.
+“Meu servidor Ubuntu de laboratório está exposto na internet.” Depois de duas perguntas sobre o serviço e a origem da informação, ficou claro que a exposição era só uma suspeita. Sem esses dados, que severidade eu poderia atribuir ao caso?
 
-Esse caso motivou a especialização do [DIO Agent](https://github.com/digitalinnovationone/dio-agent). O mentor investiga o que o estudante sabe, separa evidência de hipótese e só então orienta uma correção. A mudança usa arquivos Markdown e preserva as habilidades originais. Não houve treinamento de modelo.
+Especializei o [DIO Agent](https://github.com/digitalinnovationone/dio-agent) para ajudar quem está começando a tomar esse tipo de decisão. O roteiro pede que o mentor faça uma pergunta por vez e deixe a avaliação em aberto até ter evidências. No segundo caso, usei um login em Python para verificar a correção de uma consulta SQL com testes locais.
 
-[Conversa no Hermes](evidencias/hermes.md) · [Guia da habilidade](skills/vulnerability-analysis/README.md) · [Caso Ubuntu](evidencias/contexto.md) · [Revisão do login](evidencias/revisao.md) · [Resultados](evidencias/resultados.md)
+Mantive as habilidades originais e especializei o agente com arquivos Markdown, sem treinar o modelo.
+
+[Ver as execuções](#evidências) · [Usar a habilidade](skills/vulnerability-analysis/README.md) · [Revisar o login](evidencias/revisao.md)
 
 ## O que mudou
 
@@ -19,9 +21,9 @@ Esse caso motivou a especialização do [DIO Agent](https://github.com/digitalin
 | [AGENTS.md](AGENTS.md) | Registra a habilidade na tabela e indica quando consultar a base. |
 | [app.py](app.py) | Demonstra login parametrizado em SQLite local com dados fictícios. |
 
-## Melhoria escolhida · Avaliações comparáveis
+## Como comparar os dois casos
 
-A ficha usa oito campos fixos. Quando faltam dados para avaliar o risco, o roteiro orienta o mentor a adiar a classificação e fazer uma pergunta de cada vez. A comparação abaixo reúne as duas análises revisadas. A [avaliação das respostas do modelo](evidencias/hermes.md) mostra onde o agente se afastou do roteiro.
+A melhoria que escolhi foi uma ficha com oito campos fixos. Quando faltam dados para avaliar o risco, o roteiro orienta o mentor a adiar a classificação e fazer uma pergunta de cada vez. A comparação abaixo reúne as duas análises revisadas. A [avaliação das respostas do modelo](evidencias/hermes.md) mostra onde o agente se afastou do roteiro.
 
 | Campo | Login de laboratório | Ubuntu de laboratório |
 | --- | --- | --- |
@@ -82,15 +84,25 @@ O [exemplo anterior](evidencias/antes.py) mostra a montagem de texto sem executa
 
 ## Evidências
 
-O laboratório inclui 17 testes automatizados e cinco conversas registradas. Na resposta livre, o modelo antecipou recomendações sobre o Ubuntu. Para obter a conversa abaixo, o laboratório limitou o formato da resposta e orientou a mudança de assunto ao encontrar “não sei”. Na revisão do login, explicou a separação entre SQL e dados, mas descartou o risco residual sem justificativa. Os registros originais e a avaliação estão separados para que você possa conferir essas conclusões.
+### O que acontece quando respondo “não sei”?
 
-[Relatório e limites da execução](evidencias/resultados.md) · [Comparação do código](evidencias/revisao.md) · [Perguntas de contexto](evidencias/contexto.md)
+Na [conversa livre](evidencias/ubuntu_livre.json), o modelo sugeriu mudanças no firewall antes de entender a situação. Em outro teste, [repetiu a pergunta](evidencias/ubuntu_repeticao.json) mesmo depois de o estudante dizer que não sabia responder.
 
-[Transcrição do Hermes e avaliação dos casos](evidencias/hermes.md) · [Teste opcional sem rede](laboratorio/README.md)
+Na execução abaixo, o adaptador do laboratório limita a resposta a uma pergunta. Ao ler “não sei”, ele orienta o modelo a perguntar para que serve o laboratório. Esse comportamento depende do modo de triagem. A captura mostra uma execução da API Python do Hermes com Qwen3-1.7B local.
 
-![Transcrição visual da conversa sobre o Ubuntu](evidencias/conversa.png)
+![Terminal com a triagem do Ubuntu. O Hermes pergunta qual é o objetivo do laboratório depois de ouvir que a exposição é só uma suspeita.](evidencias/conversa.png)
 
-![Relatório visual do laboratório local](evidencias/validacao.png)
+[Gravação do terminal](evidencias/conversa.cast) · [Comparar as respostas do Hermes](evidencias/hermes.md) · [Reproduzir o ensaio](laboratorio/README.md)
+
+### O que os testes confirmaram?
+
+O login aceitou o nome fictício D'Ávila com a senha correta e recusou a senha errada e a conta inexistente. O verificador do Hermes encontrou as três referências no contexto do projeto. Os **17 testes passaram**.
+
+![Terminal com os três resultados do login, as referências da habilidade, da base e da persona e os 17 testes concluídos com OK.](evidencias/validacao.png)
+
+O modelo explicou a separação entre o SQL e o nome, mas concluiu que não havia risco residual. Os testes confirmam a correção no trecho avaliado. A [revisão do login](evidencias/revisao.md) explica os limites dessa conclusão.
+
+[Gravação do terminal](evidencias/validacao.cast) · [Resultados e limites](evidencias/resultados.md) · [Saída detalhada dos testes](evidencias/testes.txt)
 
 ## Habilidades disponíveis
 
