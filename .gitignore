@@ -10,3 +10,10 @@ Thumbs.db
 # Logs e temporários
 *.log
 .tmp/
+
+# Laboratório local em Python
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*

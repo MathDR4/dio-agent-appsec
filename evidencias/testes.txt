@@ -1,0 +1,19 @@
+test_antes_o_nome_mudava_a_instrucao (test_app.ContratoSQL.test_antes_o_nome_mudava_a_instrucao) ... ok
+test_depois_o_nome_viaja_separado (test_app.ContratoSQL.test_depois_o_nome_viaja_separado) ... ok
+test_cadastro_guarda_sal_e_resumo (test_app.LoginLocal.test_cadastro_guarda_sal_e_resumo) ... ok
+test_conta_desconhecida (test_app.LoginLocal.test_conta_desconhecida) ... ok
+test_leitura_nao_altera_o_cadastro (test_app.LoginLocal.test_leitura_nao_altera_o_cadastro) ... ok
+test_nome_legitimo_com_apostrofo (test_app.LoginLocal.test_nome_legitimo_com_apostrofo) ... ok
+test_nome_vazio (test_app.LoginLocal.test_nome_vazio) ... ok
+test_senha_errada (test_app.LoginLocal.test_senha_errada) ... ok
+test_cabecalho_da_habilidade (test_mentor.Integracao.test_cabecalho_da_habilidade) ... ok
+test_campos_do_parecer (test_mentor.Integracao.test_campos_do_parecer) ... ok
+test_duas_tabelas (test_mentor.Integracao.test_duas_tabelas) ... ok
+test_links_internos_do_projeto (test_mentor.Integracao.test_links_internos_do_projeto) ... ok
+test_persona_e_base (test_mentor.Integracao.test_persona_e_base) ... ok
+test_todos_os_roteiros_registrados_existem (test_mentor.Integracao.test_todos_os_roteiros_registrados_existem) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.751s
+
+OK
