@@ -1,0 +1,3 @@
+root ::= inicio " " palavra (" " palavra)* "?"
+inicio ::= "Qual" | "Quais" | "Quem" | "Quando" | "Em que" | "Onde"
+palavra ::= [a-zA-ZÀ-ÿ0-9'-]+

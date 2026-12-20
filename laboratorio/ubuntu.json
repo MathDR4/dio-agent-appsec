@@ -1,0 +1,7 @@
+{
+  "perguntas": [
+    "Meu servidor Ubuntu de laboratório pode estar exposto à internet. Como avalio o risco?",
+    "Ainda não sei qual serviço está exposto. É só uma suspeita, sem evidência ainda."
+  ],
+  "max_tokens": 260
+}

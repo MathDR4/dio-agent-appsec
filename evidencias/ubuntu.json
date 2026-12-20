@@ -1,0 +1,14 @@
+[
+  {
+    "pergunta": "Meu servidor Ubuntu de laboratório pode estar exposto à internet. Como avalio o risco?",
+    "resposta": "Onde está o serviço ou o dado que você está preocupado com a exposição?",
+    "sucesso": true,
+    "chamadas": 1
+  },
+  {
+    "pergunta": "Ainda não sei qual serviço está exposto. É só uma suspeita, sem evidência ainda.",
+    "resposta": "Qual é o objetivo do laboratório?",
+    "sucesso": true,
+    "chamadas": 1
+  }
+]

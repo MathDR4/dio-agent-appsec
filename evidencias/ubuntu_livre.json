@@ -1,0 +1,14 @@
+[
+  {
+    "pergunta": "Meu servidor Ubuntu de laboratório pode estar exposto à internet. Como avalio o risco?",
+    "resposta": "Avalie o risco com base no contexto, evidência e matrizes de risco. Se o servidor tem dados sensíveis, o impacto é alto; se é um servidor de teste, o impacto é baixo. A probabilidade depende da exposição à internet e da configuração de segurança. Para mitigar, ative firewalls, use IPtables, e evite serviços desnecessários.",
+    "sucesso": true,
+    "chamadas": 1
+  },
+  {
+    "pergunta": "Ainda não sei qual serviço está exposto. É só uma suspeita, sem evidência ainda.",
+    "resposta": "Pergunte ao estudante: \"Quals são os serviços que estão rodando no servidor? Quais são os seus objetivos? E quais são os serviços que não são necessários?\"",
+    "sucesso": true,
+    "chamadas": 1
+  }
+]

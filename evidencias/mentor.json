@@ -1,0 +1,14 @@
+[
+  {
+    "pergunta": "DIO Agent, use a triagem da habilidade vulnerability-analysis. Meu servidor Ubuntu de laboratório pode estar exposto à internet. O que você precisa saber sobre o meu caso?",
+    "resposta": "Você precisa saber:  \n1. O que o servidor está hospedando (serviços, dados, aplicativos)  \n2. Quais portas estão abertas e para quais endereços IP  \n3. Se há configurações de segurança (firewall, autenticação, atualizações)  \n4. Se há registros de acesso recentes ou logs de erro  \n5. Se o servidor está usando uma versão atualizada do Ubuntu e se há vulnerabilidades conhecidas  \n\nPergunte sobre esses pontos para começar a análise.",
+    "sucesso": true,
+    "chamadas": 1
+  },
+  {
+    "pergunta": "Ainda não sei qual serviço está exposto. É só uma suspeita, sem evidência ainda.",
+    "resposta": "Você precisa saber:  \n1. **Serviços hospedados**: Use `sudo systemctl list-units --type=service` ou `sudo netstat -tuln` para ver portas e serviços.  \n2. **Portas abertas**: Verifique com `sudo ufw status` ou `sudo ss -tuln`.  \n3. **Configurações de segurança**: Existe firewall? Qual versão do Ubuntu?  \n4. **Logs de acesso**: Há registros recentes? Use `sudo tail -n 100 /var/log/auth.log` ou `sudo tail -n 100 /var/log/syslog`.  \n\nPergunte sobre esses pontos para começar a análise.",
+    "sucesso": true,
+    "chamadas": 1
+  }
+]

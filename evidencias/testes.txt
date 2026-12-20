@@ -6,6 +6,9 @@ test_leitura_nao_altera_o_cadastro (test_app.LoginLocal.test_leitura_nao_altera_
 test_nome_legitimo_com_apostrofo (test_app.LoginLocal.test_nome_legitimo_com_apostrofo) ... ok
 test_nome_vazio (test_app.LoginLocal.test_nome_vazio) ... ok
 test_senha_errada (test_app.LoginLocal.test_senha_errada) ... ok
+test_links_do_relatorio_do_hermes (test_hermes.ConversasRegistradas.test_links_do_relatorio_do_hermes) ... ok
+test_mensagens_correspondem_aos_cenarios (test_hermes.ConversasRegistradas.test_mensagens_correspondem_aos_cenarios) ... ok
+test_perguntas_distintas_no_modo_triagem (test_hermes.ConversasRegistradas.test_perguntas_distintas_no_modo_triagem) ... ok
 test_cabecalho_da_habilidade (test_mentor.Integracao.test_cabecalho_da_habilidade) ... ok
 test_campos_do_parecer (test_mentor.Integracao.test_campos_do_parecer) ... ok
 test_duas_tabelas (test_mentor.Integracao.test_duas_tabelas) ... ok
@@ -14,6 +17,6 @@ test_persona_e_base (test_mentor.Integracao.test_persona_e_base) ... ok
 test_todos_os_roteiros_registrados_existem (test_mentor.Integracao.test_todos_os_roteiros_registrados_existem) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 0.751s
+Ran 17 tests in 0.786s
 
 OK

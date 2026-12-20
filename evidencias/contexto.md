@@ -2,7 +2,7 @@
 
 [Projeto](../README.md) · [Roteiro](../skills/vulnerability-analysis/SKILL.md) · [Revisão do login](revisao.md)
 
-**Cenário fictício.** O estudante apresenta a hipótese de que seu servidor Ubuntu de laboratório está exposto na internet. A conversa abaixo registra, em forma resumida, um exercício guiado no Codex com duas respostas do estudante. A verificação do carregamento de contexto no Hermes foi um teste separado.
+**Cenário fictício.** O estudante apresenta a hipótese de que seu servidor Ubuntu de laboratório está exposto na internet. A conversa abaixo registra, em forma resumida, um exercício guiado no Codex com duas respostas do estudante. O ensaio posterior com o Hermes está documentado na [transcrição do modelo local](hermes.md).
 
 | Etapa | Pergunta do mentor | Resposta do estudante |
 | --- | --- | --- |

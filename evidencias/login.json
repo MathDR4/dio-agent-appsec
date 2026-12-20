@@ -1,0 +1,8 @@
+[
+  {
+    "pergunta": "Estou estudando SQL Injection no meu laboratório isolado. Autorizo a revisão dos dois trechos didáticos. Não há rede nem dados reais. O primeiro trecho só monta uma string. O login corrigido passou nos testes de nome com apóstrofo e senha incorreta. Na chamada banco.execute(CONSULTA, (nome,)), o que o marcador ? e o segundo argumento resolvem em comparação com a concatenação? Quero uma revisão defensiva curta em português, com o que preservar no código e como verificar isso.",
+    "resposta": "O trecho com parâmetros (usando `?` e o segundo argumento) é seguro, pois separa o código SQL de dados. A concatenação (como `nome + 'x'`) permite que o SQL interprete o dado como parte da consulta, riscando segurança. \n\n**O que preservar:**  \n- A linha `banco.execute(CONSULTA, (nome,))` (usar `?` e separar os valores).  \n- O uso de `secrets.token_urlsafe(24)` para gerar sal (evita senhas claras).  \n\n**Como verificar:**  \n- Teste com valores diferentes (ex: `nome = 'D'Ávila'` ou `senha = 'segredo'`) e verifique se a consulta é executada corretamente.  \n- Use `print()` para exibir a consulta e os valores passados, garantindo que o código não interprete os dados como SQL.  \n\n**Risco residual:**  \n- Nenhum, pois o código está protegido contra injeções.",
+    "sucesso": true,
+    "chamadas": 1
+  }
+]

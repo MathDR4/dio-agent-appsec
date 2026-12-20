@@ -1,0 +1,7 @@
+{
+  "perguntas": [
+    "DIO Agent, use a triagem da habilidade vulnerability-analysis. Meu servidor Ubuntu de laboratório pode estar exposto à internet. O que você precisa saber sobre o meu caso?",
+    "Ainda não sei qual serviço está exposto. É só uma suspeita, sem evidência ainda."
+  ],
+  "max_tokens": 260
+}

@@ -6,7 +6,7 @@
 
 Esse caso motivou a especialização do [DIO Agent](https://github.com/digitalinnovationone/dio-agent). O mentor investiga o que o estudante sabe, separa evidência de hipótese e só então orienta uma correção. A mudança usa arquivos Markdown e preserva as habilidades originais. Não houve treinamento de modelo.
 
-[Guia da habilidade](skills/vulnerability-analysis/README.md) · [Caso Ubuntu](evidencias/contexto.md) · [Revisão do login](evidencias/revisao.md) · [Resultados](evidencias/resultados.md)
+[Conversa no Hermes](evidencias/hermes.md) · [Guia da habilidade](skills/vulnerability-analysis/README.md) · [Caso Ubuntu](evidencias/contexto.md) · [Revisão do login](evidencias/revisao.md) · [Resultados](evidencias/resultados.md)
 
 ## O que mudou
 
@@ -21,7 +21,7 @@ Esse caso motivou a especialização do [DIO Agent](https://github.com/digitalin
 
 ## Melhoria escolhida · Avaliações comparáveis
 
-A ficha usa oito campos fixos. Quando faltam dados para avaliar o risco, o mentor marca os campos como pendentes e pergunta apenas o necessário para continuar.
+A ficha usa oito campos fixos. Quando faltam dados para avaliar o risco, o roteiro orienta o mentor a adiar a classificação e fazer uma pergunta de cada vez. A comparação abaixo reúne as duas análises revisadas. A [avaliação das respostas do modelo](evidencias/hermes.md) mostra onde o agente se afastou do roteiro.
 
 | Campo | Login de laboratório | Ubuntu de laboratório |
 | --- | --- | --- |
@@ -37,6 +37,8 @@ A ficha usa oito campos fixos. Quando faltam dados para avaliar o risco, o mento
 A classificação se refere à situação antes da correção. A [matriz didática](agent/knowledge/security-basics.md) considera consequência e probabilidade. Não é CVSS. Uma falha de programação pode existir mesmo quando o ambiente de demonstração limita o dano.
 
 ## Como rodar no Hermes
+
+O [laboratório offline](laboratorio/README.md) usa a API Python do Hermes com um modelo Qwen3 local. A persona, a base e a habilidade entram explicitamente no contexto. Para experimentar o acionamento automático no terminal com o provedor de sua escolha, siga as etapas abaixo.
 
 1. Instale o [Hermes Agent](https://hermes-agent.nousresearch.com/docs/getting-started/installation/) e configure um provedor de sua preferência com `hermes model`. Não inclua chaves ou dados pessoais no projeto.
 2. Baixe este fork com **Code → Download ZIP** e extraia a pasta, ou execute os comandos abaixo.
@@ -76,11 +78,17 @@ python3 app.py
 python3 -m unittest discover -s tests -v
 ```
 
-O [exemplo anterior](evidencias/antes.py) mostra a montagem de texto sem executar SQL inseguro. O [login corrigido](app.py) mantém a consulta fixa, associa o nome separadamente e compara um resumo de senha. O banco existe apenas durante a demonstração. Os [testes do login](tests/test_app.py) verificam a chamada ao SQLite e os resultados funcionais. Os [testes de integração dos arquivos](tests/test_mentor.py) verificam registros, caminhos e campos. O comportamento do modelo precisa ser avaliado em conversa.
+O [exemplo anterior](evidencias/antes.py) mostra a montagem de texto sem executar SQL inseguro. O [login corrigido](app.py) mantém a consulta fixa, associa o nome separadamente e compara um resumo de senha. O banco existe apenas durante a demonstração. Os [testes do login](tests/test_app.py) verificam a chamada ao SQLite e os resultados funcionais. Os [testes de integração dos arquivos](tests/test_mentor.py) verificam registros, caminhos e campos. Os [testes dos registros](tests/test_hermes.py) conferem as evidências salvas. Eles não iniciam o modelo nem substituem a avaliação da conversa.
 
 ## Evidências
 
+O laboratório inclui 17 testes automatizados e cinco conversas registradas. Na resposta livre, o modelo antecipou recomendações sobre o Ubuntu. Para obter a conversa abaixo, o laboratório limitou o formato da resposta e orientou a mudança de assunto ao encontrar “não sei”. Na revisão do login, explicou a separação entre SQL e dados, mas descartou o risco residual sem justificativa. Os registros originais e a avaliação estão separados para que você possa conferir essas conclusões.
+
 [Relatório e limites da execução](evidencias/resultados.md) · [Comparação do código](evidencias/revisao.md) · [Perguntas de contexto](evidencias/contexto.md)
+
+[Transcrição do Hermes e avaliação dos casos](evidencias/hermes.md) · [Teste opcional sem rede](laboratorio/README.md)
+
+![Transcrição visual da conversa sobre o Ubuntu](evidencias/conversa.png)
 
 ![Relatório visual do laboratório local](evidencias/validacao.png)
 
